@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Danh Sach Phong";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.Models
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<PhongViewModel>
+
+<div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Danh Sách Phòng Của Khách Sạn</h1>
+    </div>
+</div>
+
+<!-- Rooms 2 Section -->
+<section id="rooms-2" class="rooms-2 section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <form asp-controller="Phong" asp-action="DanhSachPhong" method="get" class="room-filters mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Khoảng giá (VND)</label>
+                    <div class="d-flex gap-2">
+                        <input type="number" name="GiaMin" value="@ViewBag.Filter?.GiaMin" class="form-control" placeholder="Từ">
+                        <input type="number" name="GiaMax" value="@ViewBag.Filter?.GiaMax" class="form-control" placeholder="Đến">
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Số Lượng Người</label>
+                    <select name="SoLuongNguoi" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="2" selected="@(ViewBag.Filter?.SoLuongNguoi == 2 ? "selected" : null)">1-2 người</option>
+                        <option value="4" selected="@(ViewBag.Filter?.SoLuongNguoi == 4 ? "selected" : null)">3-4 người</option>
+                        <option value="5" selected="@(ViewBag.Filter?.SoLuongNguoi == 5 ? "selected" : null)">Trên 5 người</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Hướng phòng</label>
+                    <select name="HuongPhong" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="Hướng Biển" selected="@(ViewBag.Filter?.HuongPhong == "Hướng Biển" ? "selected" : null)">Hướng Biển</option>
+                        <option value="Hướng Thành Phố" selected="@(ViewBag.Filter?.HuongPhong == "Hướng Thành Phố" ? "selected" : null)">Hướng Thành Phố</option>
+                        <option value="Hướng Vườn" selected="@(ViewBag.Filter?.HuongPhong == "Hướng Vườn" ? "selected" : null)">Hướng Vườn</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label">Loại Phòng</label>
+                    <select name="LoaiPhongId" class="form-select">
+                        <option value="">Tất cả</option>
+                        @foreach (var lp in ViewBag.LoaiPhongs)
+                        {
+                            <option value="@lp.LoaiPhongId" selected="@(ViewBag.Filter?.LoaiPhongId == lp.LoaiPhongId ? "selected" : null)">@lp.TenLoaiPhong</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-6 text-end">
+                    <button type="submit" class="btn btn-primary w-100">Lọc</button>
+                </div>
+
+
+                <div class="col-lg-4 d-flex justify-content-end align-items-end ms-auto">
+                    <input class="form-control me-2 flex-grow-1"
+                           style="max-width: 450px;"
+                           type="text"
+                           name="TuKhoa"
+                           value="@ViewBag.Filter?.TuKhoa"
+                           placeholder="Tìm kiếm số phòng, loại phòng hoặc mô tả...">
+
+                    <button type="submit" class="btn btn-primary w-50">Tìm Kiếm</button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+
+    @if (ViewBag.ThongBao != null)
+    {
+        <div class="alert alert-warning text-center mt-3">
+            @ViewBag.ThongBao
+        </div>
+    }
+    else
+    {
+        <div class="rooms-grid" data-aos="fade-up" data-aos-delay="300">
+            <div class="row g-4">
+                @foreach (var t in Model)
+                {
+
+                    <div class="col-xl-4 col-lg-6">
+                        <div class="room-card">
+                            <div class="room-image">
+                                <img src="@(t.AnhDaiDien ?? "/images/default-room.jpg")" alt="@t.SoPhong" class="img-fluid">
+                                <div class="room-features">
+                                    <span class="feature-badge ocean">Loại Phòng @t.TenLoaiPhong</span>
+                                    <span class="feature-badge ocean">@t.HuongPhong</span>
+                                    <span class="feature-badge ocean">Tầng @t.Tang</span>
+                                </div>
+                            </div>
+                            <div class="room-content">
+                                <div class="room-header">
+                                    <h3>Phòng Số @t.SoPhong</h3>
+                                    <div class="room-rating">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                </div>
+                                <p class="room-description">@t.MoTaPhong</p>
+                                <div class="room-amenities">
+                                    <span><i class="bi"></i> @t.LoaiGiuong</span>
+                                    <span><i class="bi"></i> @t.DienTich m²</span>
+                                    <span><i class="bi"></i> Tối đa @t.SoLuongNguoi người</span>
+                                </div>
+                                <div class="room-footer">
+                                    <div class="room-price">
+                                        <span class="price-from">Từ</span>
+                                        <span class="price-amount">@string.Format("{0:N0} VND", t.GiaPhong)</span>
+                                        <span class="price-period"> / Đêm</span>
+                                    </div>
+                                    <a asp-controller="Phong" asp-action="ChiTietPhong" asp-route-id="@t.PhongId" class="btn-room-details">Xem Chi Tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.js"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                                                <text>
+                                                                    Swal.fire({
+                                                                        icon: 'error',
+                                                                        title: 'Lỗi!',
+                                                                        text: '@Html.Raw(TempData["ErrorMessage"])',
+                                                                        confirmButtonText: 'OK'
+                                                                    });
+                                                                </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                                                <text>
+                                                                    Swal.fire({
+                                                                        icon: 'success',
+                                                                        title: 'Thành công!',
+                                                                        text: '@Html.Raw(TempData["SuccessMessage"])',
+                                                                        confirmButtonText: 'OK'
+                                                                    });
+                                                                </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                                                <text>
+                                                                    Swal.fire({
+                                                                        icon: 'info',
+                                                                        title: 'Thông báo!',
+                                                                        text: '@Html.Raw(TempData["ThongBao"])',
+                                                                        confirmButtonText: 'OK'
+                                                                    });
+                                                                </text>
+        }
+    </script>
+}

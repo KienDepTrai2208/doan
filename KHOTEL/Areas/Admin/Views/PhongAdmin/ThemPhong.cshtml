@@ -1,0 +1,259 @@
+﻿@{
+    ViewData["Title"] = "Them Phong";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model PhongViewModel
+
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white text-center py-3 rounded-top">
+            <h4 class="fw-bold mb-0">
+                <i class="bi bi-pencil-square me-2"></i>Thêm Phòng Mới
+            </h4>
+        </div>
+
+        <div class="card-body px-4 py-4 bg-light">
+            <form asp-area="Admin" asp-controller="PhongAdmin" asp-action="ThemPhong" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Số Phòng</label>
+                    <input asp-for="SoPhong" class="form-control shadow-sm" required />
+                    <span asp-validation-for="SoPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tầng</label>
+                    <input asp-for="Tang" type="number" class="form-control shadow-sm" required />
+                    <span asp-validation-for="Tang" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Loại Phòng</label>
+                    <select asp-for="LoaiPhongId" class="form-select shadow-sm" required>
+                        @foreach (var lp in ViewBag.LoaiPhongs)
+                        {
+                            <option value="@lp.LoaiPhongId">@lp.TenLoaiPhong</option>
+                        }
+                    </select>
+                    <span asp-validation-for="LoaiPhongId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Diện Tích (m²)</label>
+                    <input asp-for="DienTich" type="number" class="form-control shadow-sm" required />
+                    <span asp-validation-for="DienTich" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Giá Phòng (VNĐ)</label>
+                    <input asp-for="GiaPhong" type="number" class="form-control shadow-sm" required />
+                    <span asp-validation-for="GiaPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Số Lượng Người</label>
+                    <input asp-for="SoLuongNguoi" type="number" class="form-control shadow-sm" required />
+                    <span asp-validation-for="SoLuongNguoi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Hướng Phòng</label>
+                    <select asp-for="HuongPhong" class="form-select shadow-sm" required>
+                        <option value="Hướng Vườn">Hướng Vườn</option>
+                        <option value="Hướng Thành Phố">Hướng Thành Phố</option>
+                        <option value="Hướng Biển">Hướng Biển</option>
+                    </select>
+                    <span asp-validation-for="HuongPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Loại Giường</label>
+                    <select asp-for="LoaiGiuong" class="form-select shadow-sm" required>
+                        <option value="1 Giường Đơn">1 Giường Đơn</option>
+                        <option value="2 Giường Đơn">2 Giường Đơn</option>
+                        <option value="1 Giường Đôi">1 Giường Đôi</option>
+                        <option value="2 Giường Đôi">2 Giường Đôi</option>
+                        <option value="1 Giường Queen">1 Giường Queen</option>
+                        <option value="1 Giường King">1 Giường King</option>
+                    </select>
+                    <span asp-validation-for="LoaiGiuong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cơ Sở Vật Chất</label>
+                    <select asp-for="CoSoVatChat" class="form-select shadow-sm select2" multiple="multiple">
+                        <option value="TV">TV</option>
+                        <option value="Điều hòa">Điều hòa</option>
+                        <option value="Quạt trần">Quạt trần</option>
+                        <option value="Wi-Fi">Wi-Fi</option>
+                        <option value="Tủ lạnh">Tủ lạnh</option>
+                        <option value="Phòng tắm - vòi sen">Phòng tắm - vòi sen</option>
+                        <option value="Máy sấy tóc">Máy sấy tóc</option>
+                        <option value="Nước nóng">Nước nóng</option>
+                        <option value="Đồ phòng tắm">Đồ phòng tắm</option>
+                        <option value="Khăn tắm">Khăn tắm</option>
+                        <option value="Đèn bàn">Đèn bàn</option>
+                        <option value="Phòng/tủ quần áo">Phòng/tủ quần áo</option>
+                        <option value="Dụng cụ pha cafe/trà">Dụng cụ pha cafe/trà</option>
+                    </select>
+                    <input type="text" id="CoSoVatChatText" class="form-control shadow-sm" readonly placeholder="Cơ sở vật chất đã chọn..." />
+                </div>
+
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Mô Tả Phòng</label>
+                    <textarea asp-for="MoTaPhong" class="form-control shadow-sm"></textarea>
+                    <span asp-validation-for="MoTaPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ảnh Phòng</label>
+                    <input asp-for="AnhPhongs" type="file" class="form-control shadow-sm" multiple accept="image/*" id="fileInput" />
+                    <span asp-validation-for="AnhPhongs" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3" id="preview" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-area="Admin" asp-controller="PhongAdmin" asp-action="QLPhong" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Thêm Mới
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+
+        $(document).ready(function () {
+            // Khởi tạo Select2
+            $('#CoSoVatChat').select2({
+                placeholder: "Chọn cơ sở vật chất...",
+                allowClear: true,
+                closeOnSelect: false,
+                width: '100%'
+            });
+
+            // Khi chọn thay đổi, hiển thị ra textbox
+            $('#CoSoVatChat').on('change', function () {
+                const selected = $(this).val(); // mảng các giá trị
+                $('#CoSoVatChatText').val(selected ? selected.join(', ') : '');
+            });
+        });
+
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        let selectedFiles = [];
+
+        fileInput.addEventListener('change', function (e) {
+            // reset danh sách file
+            selectedFiles = Array.from(e.target.files);
+            renderPreview();
+        });
+
+        function renderPreview() {
+            preview.innerHTML = '';
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    const container = document.createElement('div');
+                    container.style.position = 'relative';
+
+                    const img = document.createElement('img');
+                    img.src = evt.target.result;
+                    img.style.width = '120px';
+                    img.style.height = '100px';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '6px';
+                    img.style.border = '1px solid #ccc';
+                    img.style.marginRight = '5px';
+
+                    // nút xóa
+                    const removeBtn = document.createElement('button');
+                    removeBtn.textContent = '×';
+                    removeBtn.style.position = 'absolute';
+                    removeBtn.style.top = '2px';
+                    removeBtn.style.right = '5px';
+                    removeBtn.style.background = 'rgba(255, 0, 0, 0.7)';
+                    removeBtn.style.color = 'white';
+                    removeBtn.style.border = 'none';
+                    removeBtn.style.borderRadius = '50%';
+                    removeBtn.style.width = '22px';
+                    removeBtn.style.height = '22px';
+                    removeBtn.style.cursor = 'pointer';
+                    removeBtn.onclick = function () {
+                        selectedFiles.splice(index, 1);
+                        updateFileInput();
+                        renderPreview();
+                    };
+
+                    container.appendChild(img);
+                    container.appendChild(removeBtn);
+                    preview.appendChild(container);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Cập nhật lại input file theo danh sách selectedFiles hiện tại
+        function updateFileInput() {
+            const dataTransfer = new DataTransfer();
+            selectedFiles.forEach(file => dataTransfer.items.add(file));
+            fileInput.files = dataTransfer.files;
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Lỗi!',
+                                text: '@Html.Raw(TempData["ErrorMessage"])',
+                                confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: '@Html.Raw(TempData["SuccessMessage"])',
+                                confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+
+        @if (TempData["ThongBao"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'info',
+                                                title: 'Thông báo!',
+                                                text: '@Html.Raw(TempData["ThongBao"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+    </script>
+}
+
+

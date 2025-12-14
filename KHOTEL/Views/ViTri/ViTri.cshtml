@@ -1,0 +1,229 @@
+﻿@{
+    ViewData["Title"] = "Vị Trí";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+<section id="hotel-location" class="hotel-location section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Nội dung chính về vị trí -->
+        <div class="row align-items-center mb-5">
+
+            <!-- Chi tiết vị trí -->
+            <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right" data-aos-delay="200">
+                <div class="location-content">
+                    <div class="location-badge">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Vị Trí Vàng</span>
+                    </div>
+                    <h2 class="location-title">Trải Nghiệm Sang Trọng Giữa Trung Tâm</h2>
+                    <p class="location-description">
+                        Khách sạn nằm ở trung tâm thành phố, thuận tiện cho việc khám phá, mua sắm và tham quan. Không gian tiện nghi, sang trọng giúp bạn tận hưởng kỳ nghỉ một cách trọn vẹn.
+                    </p>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div class="info-text">
+                                <h6>Địa chỉ</h6>
+                                <p>1450 Nguyễn Tất Thành<br>Thanh Khê, Đà Nẵng, Việt Nam</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-airplane"></i>
+                            </div>
+                            <div class="info-text">
+                                <h6>Sân bay</h6>
+                                <p>Sân bay quốc tế Đà Nẵng<br>25 phút di chuyển</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="info-text">
+                                <h6>Liên hệ</h6>
+                                <p>+84 869 55 0706<br>KHotel@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="info-text">
+                                <h6>Nhận & Trả Phòng</h6>
+                                <p>Nhận phòng: 15:00 - 23:00<br>Trả phòng: 12:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="#" class="btn btn-primary">Xem trên bản đồ</a>
+                        <a class="btn btn-outline" asp-controller="Phong" asp-action="DanhSachPhong">ĐẶT PHÒNG</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bản đồ tương tác -->
+            <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left" data-aos-delay="300">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d677.7324723022191!2d108.18446612965758!3d16.074111236707466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314218f95bfe1ca5%3A0x34f1ce4a3fca69ba!2zMTQ1MCBOZ3V54buFbiBU4bqldCBUaMOgbmgsIFRoYW5oIEtow6ogxJDDtG5nLCBUaGFuaCBLaMOqLCDEkMOgIE7hurVuZywgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1765535024118!5m2!1svi!2s"
+                            frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <div class="map-overlay">
+                        <div class="hotel-marker">
+                            <i class="bi bi-building"></i>
+                            KHÁCH SẠN KHOTEL
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Giao thông và phương tiện di chuyển -->
+        <div class="transportation-hub" data-aos="fade-up" data-aos-delay="400">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-header">
+                        <h3>Dễ Dàng Đến Khách Sạn</h3>
+                        <p>Nhiều lựa chọn di chuyển thuận tiện để bạn đến khách sạn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 col-md-6 mb-4" data-aos="slide-up" data-aos-delay="500">
+                    <div class="transport-card">
+                        <div class="transport-header">
+                            <div class="transport-icon-box">
+                                <i class="bi bi-car-front-fill"></i>
+                            </div>
+                            <div class="transport-title">
+                                <h5>Đi bằng ô tô</h5>
+                                <span class="transport-time">Thuận tiện nhất</span>
+                            </div>
+                        </div>
+                        <div class="transport-details">
+                            <p>Dịch vụ trông xe miễn phí. Bãi đỗ cao cấp có lối vào trực tiếp khách sạn và trạm sạc xe điện.</p>
+                            <div class="transport-features">
+                                <span class="feature-tag">Dịch vụ trông xe</span>
+                                <span class="feature-tag">Sạc xe điện</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6 mb-4" data-aos="slide-up" data-aos-delay="600">
+                    <div class="transport-card">
+                        <div class="transport-header">
+                            <div class="transport-icon-box">
+                                <i class="bi bi-train-front-fill"></i>
+                            </div>
+                            <div class="transport-title">
+                                <h5>Đi bằng tàu</h5>
+                                <span class="transport-time">5 phút đi bộ</span>
+                            </div>
+                        </div>
+                        <div class="transport-details">
+                            <p>Ga tàu kết nối trực tiếp với tất cả các tuyến chính. Tuyến xanh đến sân bay, tuyến đỏ đến các vùng ngoại ô và khu giải trí.</p>
+                            <div class="transport-features">
+                                <span class="feature-tag">Tuyến Xanh</span>
+                                <span class="feature-tag">Tuyến Đỏ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6 mb-4" data-aos="slide-up" data-aos-delay="700">
+                    <div class="transport-card">
+                        <div class="transport-header">
+                            <div class="transport-icon-box">
+                                <i class="bi bi-airplane-fill"></i>
+                            </div>
+                            <div class="transport-title">
+                                <h5>Xe đưa đón sân bay</h5>
+                                <span class="transport-time">30 phút/lượt</span>
+                            </div>
+                        </div>
+                        <div class="transport-details">
+                            <p>Dịch vụ xe đưa đón sang trọng đến cả hai sân bay chính. Tiện nghi cao cấp với WiFi, nước uống và hỗ trợ hành lý.</p>
+                            <div class="transport-features">
+                                <span class="feature-tag">WiFi</span>
+                                <span class="feature-tag">Nước uống</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 col-md-6 mb-4" data-aos="slide-up" data-aos-delay="800">
+                    <div class="transport-card">
+                        <div class="transport-header">
+                            <div class="transport-icon-box">
+                                <i class="bi bi-taxi-front-fill"></i>
+                            </div>
+                            <div class="transport-title">
+                                <h5>Xe công nghệ</h5>
+                                <span class="transport-time">Hoạt động 24/7</span>
+                            </div>
+                        </div>
+                        <div class="transport-details">
+                            <p>Khu vực đón riêng cho các dịch vụ xe công nghệ. Nhân viên hỗ trợ đặt xe và yêu cầu đặc biệt.</p>
+                            <div class="transport-features">
+                                <span class="feature-tag">Luôn có sẵn</span>
+                                <span class="feature-tag">Đón nhanh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi!',
+                        text: '@Html.Raw(TempData["ErrorMessage"])',
+                        confirmButtonText: 'OK'
+                    });
+                </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: '@Html.Raw(TempData["SuccessMessage"])',
+                        confirmButtonText: 'OK'
+                    });
+                </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Thông báo!',
+                        text: '@Html.Raw(TempData["ThongBao"])',
+                        confirmButtonText: 'OK'
+                    });
+                </text>
+        }
+    </script>
+}

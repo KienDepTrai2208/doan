@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Xac Nhan Mail";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    <div class="card shadow-lg border-0" style="width: 420px; border-radius: 20px;">
+        <div class="card-body p-5 text-center">
+            <i class="bi bi-envelope-check-fill text-primary" style="font-size: 3rem;"></i>
+            <h3 class="fw-bold mt-3 text-dark">Xác Nhận Email</h3>
+            <p class="text-muted small mb-4">
+                Mã xác nhận đã được gửi tới <strong>@ViewBag.Email</strong><br />
+                Vui lòng kiểm tra hộp thư và nhập mã OTP bên dưới
+            </p>
+
+            <form method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3 text-start">
+                    <label for="otp" class="form-label fw-semibold">Nhập mã xác nhận (OTP)</label>
+                    <input type="text" name="maXacNhan" id="otp"
+                           class="form-control form-control-lg shadow-sm text-center fw-bold"
+                           placeholder="Nhập mã 6 chữ số" maxlength="6" required />
+                </div>
+
+                <button type="submit"
+                        class="btn w-100 py-2 fw-bold text-white"
+                        style="background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 10px;">
+                    <i class="bi bi-check-circle me-2"></i>Xác Nhận
+                </button>
+
+                <a asp-controller="Access" asp-action="DangNhap"
+                   class="btn btn-outline-secondary w-100 py-2 mt-3 fw-semibold" style="border-radius: 10px;">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            </form>
+
+            @* <div class="mt-4 small text-muted">
+                Không nhận được mã?
+                <a href="#" class="text-primary text-decoration-none fw-semibold">Gửi lại mã</a>
+            </div> *@
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Lỗi!',
+                                text: '@Html.Raw(TempData["ErrorMessage"])',
+                                confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: '@Html.Raw(TempData["SuccessMessage"])',
+                                confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Thông báo!',
+                                text: '@Html.Raw(TempData["ThongBao"])',
+                                confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+    </script>
+}
+
+

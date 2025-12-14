@@ -1,0 +1,220 @@
+﻿@{
+    ViewData["Title"] = "Dat Phong";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.Models
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model DatPhongViewModel
+
+<section id="booking-form" class="booking-form section">
+    <div class="container" data-aos="fade-up" data-aos-delay="200">
+
+        <h3 class="section-subtitle mb-4">Đặt Phòng</h3>
+
+        <!-- Thông tin khách hàng -->
+        <div class="card p-4 shadow-sm">
+            <h4>Thông Tin Khách Hàng</h4>
+            <div class="row">
+                <div class="col-md-6"><b>Họ tên:</b> @Model.HoTen</div>
+                <div class="col-md-6"><b>CCCD:</b> @Model.Cccd</div>
+                <div class="col-md-6"><b>Ngày sinh:</b> @Model.NgaySinh.ToString("dd/MM/yyyy")</div>
+                <div class="col-md-6"><b>Giới tính:</b> @Model.GioiTinh</div>
+                <div class="col-md-6"><b>SĐT:</b> @Model.SoDienThoai</div>
+                <div class="col-md-6"><b>Địa chỉ:</b> @Model.DiaChi</div>
+            </div>
+        </div>
+
+        <!-- Thông tin phòng -->
+        <div class="card p-4 shadow-sm mt-3">
+            <h4>Thông Tin Phòng Đặt</h4>
+            <div class="row">
+                <div class="col-md-6"><b>Số Phòng:</b> @Model.SoPhong</div>
+                <div class="col-md-6"><b>Loại Phòng:</b> @Model.TenLoaiPhong</div>
+                <div class="col-md-6"><b>Tầng:</b> @Model.Tang</div>
+                <div class="col-md-6"><b>Số Lượng Người:</b> @Model.SoLuongNguoi</div>
+                <div class="col-md-6">
+                    <b>Giá Phòng / 1 Đêm:</b>
+                    @string.Format("{0:N0} VND", Model.GiaPhong)
+                </div>
+            </div>
+        </div>
+
+        <div class="container py-5">
+
+            @if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-warning">
+                    @ViewBag.ThongBao
+                </div>
+            }
+
+            <form asp-action="DatPhong" method="post" class="mt-4">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="PhongId" />
+                <input type="hidden" asp-for="GiaPhong" id="GiaPhong" value="@Model.GiaPhong" />
+
+                <div class="card p-4 shadow-sm mt-3">
+                    <h4>Thông Tin Đặt Phòng</h4>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label>Ngày nhận phòng</label>
+                            <input asp-for="NgayNhan" id="NgayNhan" type="text" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Ngày trả phòng</label>
+                            <input asp-for="NgayTra" id="NgayTra" type="text" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Ghi chú</label>
+                            <input asp-for="GhiChu" type="text" class="form-control" />
+                        </div>
+
+                        <div class="mt-4 p-3 rounded bg-light border text-end">
+                            <span class="fs-5 fw-bold text-secondary me-2">Tổng tiền:</span>
+                            <span id="TongTienHienThi" class="fs-4 fw-bold text-danger">
+                                0 VND
+                            </span>
+                            <input asp-for="TongTienDatPhong" id="TongTien" type="hidden" />
+                        </div>
+                    </div>
+
+                    <div class="text-end mt-3">
+                        <a asp-controller="Phong"
+                           asp-action="DanhSachPhong"
+                           class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-arrow-left"></i> Quay lại
+                        </a>
+
+                        <button type="submit" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Xác nhận đặt phòng
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        const giaPhong = parseFloat(document.getElementById("GiaPhong")?.value || 0);
+
+        document.querySelectorAll("#NgayNhan, #NgayTra").forEach(input => {
+            input.addEventListener("change", tinhTongTien);
+        });
+
+        function tinhTongTien() {
+            const nhanVal = document.getElementById("NgayNhan").value;
+            const traVal = document.getElementById("NgayTra").value;
+
+            if (!nhanVal || !traVal) {
+                setTongTien(0);
+                return;
+            }
+
+            const nhan = new Date(nhanVal);
+            const tra = new Date(traVal);
+
+            if (tra > nhan) {
+                const soNgay = Math.round((tra - nhan) / (1000 * 3600 * 24));
+                const tong = soNgay * giaPhong;
+                setTongTien(tong);
+            } else {
+                setTongTien(0);
+            }
+        }
+
+        function setTongTien(tong) {
+            document.getElementById("TongTienHienThi").innerText =
+                tong.toLocaleString("vi-VN") + " VND";
+            document.getElementById("TongTien").value = tong;
+        }
+
+        tinhTongTien();
+
+            const ngayDaDat = @Html.Raw(Json.Serialize(ViewBag.NgayDaDat));
+
+        const disabledRanges = ngayDaDat.map(item => ({
+            from: item.ngayNhan.split("T")[0],
+            to: item.ngayTra.split("T")[0]
+        }));
+
+        const ngayNhanPicker = flatpickr("#NgayNhan", {
+            dateFormat: "Y-m-d",
+            altInput: true,
+            altFormat: "d/m/Y",
+            minDate: "today",
+            disable: disabledRanges,
+
+            onChange: function (selectedDates) {
+                if (selectedDates.length > 0) {
+                    const ngayNhan = selectedDates[0];
+
+                    // Ngày trả = ngày nhận + 1
+                    const minNgayTra = new Date(ngayNhan);
+                    minNgayTra.setDate(minNgayTra.getDate() + 1);
+
+                    ngayTraPicker.set("minDate", minNgayTra);
+
+                    // Reset ngày trả nếu người dùng đã chọn trước đó
+                    ngayTraPicker.clear();
+                }
+            }
+        });
+
+        const ngayTraPicker = flatpickr("#NgayTra", {
+            dateFormat: "Y-m-d",
+            altInput: true,
+            altFormat: "d/m/Y",
+            minDate: "today",
+            disable: disabledRanges
+        });
+
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi!',
+                        text: '@Html.Raw(TempData["ErrorMessage"])'
+                    });
+                </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: '@Html.Raw(TempData["SuccessMessage"])'
+                    });
+                </text>
+        }
+
+        @if (TempData["ThongBao"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Thông báo!',
+                        text: '@Html.Raw(TempData["ThongBao"])'
+                    });
+                </text>
+        }
+    </script>
+}

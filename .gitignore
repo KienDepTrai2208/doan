@@ -1,0 +1,70 @@
+# Build Folders
+bin/
+obj/
+out/
+
+# Visual Studio / Rider / VS Code files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+# Uncomment if using PackageReference
+# obj/**/*.nuget.g.targets
+
+# ASP.NET temporary files
+App_Data/Temp/
+App_Data/Logs/
+App_Data/cache/
+
+# IIS Express
+/.vs/
+*.vscode/
+IISExpress/
+*.dbmdl
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# Publish output
+*.publish.xml
+publish/
+
+# Rider
+.idea/
+*.sln.iml
+
+# Others
+*.log
+*.pdb
+*.exe
+*.dll
+*.cache
+*.bak
+*.orig
+
+# User secrets (for ASP.NET Core)
+secrets.json
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Mac OS
+.DS_Store
+
+# Node / front-end (if any)
+node_modules/
+wwwroot/lib/
+npm-debug.log
+yarn-error.log

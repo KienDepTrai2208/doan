@@ -1,0 +1,336 @@
+﻿@{
+    ViewData["Title"] = "Sua Phong";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model PhongViewModel
+
+<h2>Cập Nhật Phòng</h2>
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white text-center py-3 rounded-top">
+            <h4 class="fw-bold mb-0">
+                <i class="bi bi-pencil-square me-2"></i>Thêm Phòng Mới
+            </h4>
+        </div>
+
+        <div class="card-body px-4 py-4 bg-light">
+            <form asp-area="Admin" asp-controller="PhongAdmin" asp-action="SuaPhong" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="PhongId" />
+                <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Số Phòng</label>
+                    <input asp-for="SoPhong" class="form-control shadow-sm" placeholder="Số Phòng" required />
+                    <span asp-validation-for="SoPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tầng</label>
+                    <input asp-for="Tang" type="number" class="form-control shadow-sm" placeholder="Tầng" required />
+                    <span asp-validation-for="Tang" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Loại Phòng</label>
+                    <select asp-for="LoaiPhongId" class="form-select shadow-sm"
+                            asp-items="@(new SelectList(ViewBag.LoaiPhongs, "LoaiPhongId", "TenLoaiPhong", Model.LoaiPhongId))">
+                    </select>
+                    <span asp-validation-for="LoaiPhongId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Diện Tích (m²)</label>
+                    <input asp-for="DienTich" type="number" class="form-control shadow-sm" type="number" required />
+                    <span asp-validation-for="DienTich" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Giá Phòng (VNĐ)</label>
+                    <input asp-for="GiaPhong" type="number" class="form-control shadow-sm" type="number" required />
+                    <span asp-validation-for="GiaPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Số Lượng Người</label>
+                    <input asp-for="SoLuongNguoi" type="number" class="form-control shadow-sm" type="number" required />
+                    <span asp-validation-for="SoLuongNguoi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Hướng Phòng</label>
+                    <select asp-for="HuongPhong" class="form-select shadow-sm" required>
+                        <option value="Hướng Vườn">Hướng Vườn</option>
+                        <option value="Hướng Thành Phố">Hướng Thành Phố</option>
+                        <option value="Hướng Biển">Hướng Biển</option>
+                    </select>
+                    <span asp-validation-for="HuongPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Loại Giường</label>
+                    <select asp-for="LoaiGiuong" class="form-select shadow-sm" required>
+                        <option value="1 Giường Đơn">1 Giường Đơn</option>
+                        <option value="2 Giường Đơn">2 Giường Đơn</option>
+                        <option value="1 Giường Đôi">1 Giường Đôi</option>
+                        <option value="2 Giường Đôi">2 Giường Đôi</option>
+                        <option value="1 Giường Queen">1 Giường Queen</option>
+                        <option value="1 Giường King">1 Giường King</option>
+                    </select>
+                    <span asp-validation-for="LoaiGiuong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cơ Sở Vật Chất</label>
+                    <select name="CoSoVatChatList" id="CoSoVatChat" class="form-select shadow-sm select2" multiple="multiple">
+                        <option value="TV">TV</option>
+                        <option value="Điều hòa">Điều hòa</option>
+                        <option value="Quạt trần">Quạt trần</option>
+                        <option value="Wi-Fi">Wi-Fi</option>
+                        <option value="Tủ lạnh">Tủ lạnh</option>
+                        <option value="Phòng tắm - vòi sen">Phòng tắm - vòi sen</option>
+                        <option value="Máy sấy tóc">Máy sấy tóc</option>
+                        <option value="Nước nóng">Nước nóng</option>
+                        <option value="Đồ phòng tắm">Đồ phòng tắm</option>
+                        <option value="Khăn tắm">Khăn tắm</option>
+                        <option value="Đèn bàn">Đèn bàn</option>
+                        <option value="Phòng/tủ quần áo">Phòng/tủ quần áo</option>
+                        <option value="Dụng cụ pha cafe/trà">Dụng cụ pha cafe/trà</option>
+                    </select>
+                    <input type="text" id="CoSoVatChatText" class="form-control shadow-sm" readonly placeholder="Cơ sở vật chất đã chọn..." />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Mô Tả Phòng</label>
+                    <textarea asp-for="MoTaPhong" class="form-control shadow-sm"></textarea>
+                    <span asp-validation-for="MoTaPhong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ảnh hiện tại</label>
+                    <div class="row">
+                        @if (Model?.DanhSachAnh != null && Model.DanhSachAnh.Count > 0)
+                        {
+                            foreach (var anh in Model.DanhSachAnh)
+                            {
+                                <div class="col-md-3 text-center mb-3">
+                                    <img src="@anh" alt="Ảnh phòng" class="img-fluid rounded mb-2" style="height:150px; object-fit:cover;">
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="xoaAnh('@Model.PhongId', '@anh')">Xóa</button>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p>Không có ảnh nào cho phòng này.</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Thêm Ảnh Mới (nếu có)</label>
+                    <input asp-for="AnhPhongs" type="file" multiple class="form-control shadow-sm" />
+                    <small class="text-muted">Bạn có thể chọn nhiều ảnh một lúc.</small>
+                </div>
+
+                <div class="col-md-12 mb-3" id="preview" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Trạng thái Phòng</label>
+                    <select asp-for="TrangThaiPhong" class="form-select shadow-sm">
+                        <option value="Trong">Trống</option>
+                        <option value="DaDat">Đã Được Đặt</option>
+                        <option value="BaoTri">Bảo Trì</option>
+                    </select>
+                    <span asp-validation-for="TrangThaiPhong" class="text-danger"></span>
+                </div>
+
+
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="@(ViewBag.ReturnUrl ?? Url.Action("QLPhong", "PhongAdmin", new { area = "Admin" }))"
+                       class="btn btn-outline-primary px-4">
+                        <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Lưu Thay Đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#CoSoVatChat').select2({
+                placeholder: "Chọn cơ sở vật chất...",
+                allowClear: true,
+                closeOnSelect: false,
+                width: '100%'
+            });
+
+
+            const rawValue = '@Html.Raw(Model.CoSoVatChat ?? "")';
+
+            if (rawValue && rawValue.trim() !== "") {
+
+                const decoded = $('<textarea/>').html(rawValue).text();
+
+
+                const selectedItems = decoded.split(',')
+                    .map(item => item.trim())
+                    .filter(item => item.length > 0);
+
+
+                $('#CoSoVatChat').val(selectedItems).trigger('change');
+
+
+                $('#CoSoVatChatText').val(decoded);
+            }
+
+
+            $('#CoSoVatChat').on('change', function () {
+                const selected = $(this).val();
+                $('#CoSoVatChatText').val(selected ? selected.join(', ') : '');
+            });
+        });
+
+        const fileInput = document.querySelector('input[name="AnhPhongs"]');
+        const preview = document.getElementById('preview');
+        let selectedFiles = [];
+
+        fileInput.addEventListener('change', function (e) {
+            selectedFiles = Array.from(e.target.files);
+            renderPreview();
+        });
+
+        function renderPreview() {
+            preview.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    const container = document.createElement('div');
+                    container.style.position = 'relative';
+                    container.style.display = 'inline-block';
+                    container.style.margin = '5px';
+
+                    const img = document.createElement('img');
+                    img.src = evt.target.result;
+                    img.style.width = '120px';
+                    img.style.height = '100px';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '6px';
+                    img.style.border = '1px solid #ccc';
+
+                    const btn = document.createElement('button');
+                    btn.textContent = '×';
+                    btn.type = 'button';
+                    btn.className = 'btn btn-danger btn-sm';
+                    btn.style.position = 'absolute';
+                    btn.style.top = '2px';
+                    btn.style.right = '2px';
+                    btn.style.borderRadius = '50%';
+                    btn.style.padding = '0 6px';
+                    btn.addEventListener('click', function () {
+                        selectedFiles.splice(index, 1);
+                        updateFileList();
+                        renderPreview();
+                    });
+
+                    container.appendChild(img);
+                    container.appendChild(btn);
+                    preview.appendChild(container);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+
+        function updateFileList() {
+            const dataTransfer = new DataTransfer();
+            selectedFiles.forEach(f => dataTransfer.items.add(f));
+            fileInput.files = dataTransfer.files;
+        }
+
+        function xoaAnh(phongId, urlAnh) {
+            Swal.fire({
+                title: 'Xác nhận xóa ảnh?',
+                text: "Ảnh này sẽ bị xóa vĩnh viễn.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/Admin/PhongAdmin/XoaAnh', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        },
+                        body: `phongId=${phongId}&urlAnh=${encodeURIComponent(urlAnh)}`
+                    }).then(response => {
+                        if (response.ok) {
+                            Swal.fire('Đã xóa!', 'Ảnh đã được xóa thành công.', 'success')
+                                .then(() => location.reload());
+                        } else {
+                            Swal.fire('Lỗi!', 'Không thể xóa ảnh.', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                                    <text>
+                                                        Swal.fire({
+                                                            icon: 'error',
+                                                            title: 'Lỗi!',
+                                                            text: '@Html.Raw(TempData["ErrorMessage"])',
+                                                            confirmButtonText: 'OK'
+                                                        });
+                                                    </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                                    <text>
+                                                        Swal.fire({
+                                                            icon: 'success',
+                                                            title: 'Thành công!',
+                                                            text: '@Html.Raw(TempData["SuccessMessage"])',
+                                                            confirmButtonText: 'OK'
+                                                        });
+                                                    </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                            <text>
+                                                Swal.fire({
+                                                    icon: 'info',
+                                                    title: 'Thông báo!',
+                                                    text: '@Html.Raw(TempData["ThongBao"])',
+                                                    confirmButtonText: 'OK'
+                                                });
+                                            </text>
+        }
+    </script>
+}
+
+
+
+
+
+

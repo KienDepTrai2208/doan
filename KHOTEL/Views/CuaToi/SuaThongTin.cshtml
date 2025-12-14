@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Chinh Sua Thong Tin";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+
+@using KHOTEL
+@using KHOTEL.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model KhachHang
+
+
+<div class="container py-5" style="background-color: #f8f9fc; min-height: 100vh;">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-pencil-square text-primary" style="font-size: 2.8rem;"></i>
+                    <h3 class="text-primary mt-2 mb-0">Chỉnh sửa thông tin cá nhân</h3>
+                    <p class="text-muted small">Cập nhật thông tin để đảm bảo đặt phòng thuận tiện</p>
+                </div>
+
+                <form asp-controller="CuaToi" asp-action="SuaThongTin" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="KhachHangId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="HoTen" class="form-label fw-semibold">Họ và tên</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                <input asp-for="HoTen" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Cccd" class="form-label fw-semibold">Số CCCD</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-credit-card-2-front"></i></span>
+                                <input asp-for="Cccd" type="number" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="NgaySinh" class="form-label fw-semibold">Ngày sinh</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-calendar-date"></i></span>
+                                <input asp-for="NgaySinh" type="date" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="GioiTinh" class="form-label fw-semibold">Giới tính</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-gender-ambiguous"></i></span>
+                                <select asp-for="GioiTinh" class="form-select" required>
+                                    <option>Nam</option>
+                                    <option>Nữ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="SoDienThoai" class="form-label fw-semibold">Số điện thoại</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                <input asp-for="SoDienThoai" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="DiaChi" class="form-label fw-semibold">Địa chỉ</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                                <input asp-for="DiaChi" class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a asp-controller="CuaToi" asp-action="ThongTinCaNhan" class="btn btn-secondary me-2 px-4">
+                            <i class="bi bi-x-circle"></i> Hủy
+                        </a>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="bi bi-save2"></i> Lưu thay đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                            <text>
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Lỗi!',
+                                    text: '@Html.Raw(TempData["ErrorMessage"])',
+                                    confirmButtonText: 'OK'
+                                });
+                            </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                            <text>
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Thành công!',
+                                    text: '@Html.Raw(TempData["SuccessMessage"])',
+                                    confirmButtonText: 'OK'
+                                });
+                            </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                            <text>
+                                Swal.fire({
+                                    icon: 'info',
+                                    title: 'Thông báo!',
+                                    text: '@Html.Raw(TempData["ThongBao"])',
+                                    confirmButtonText: 'OK'
+                                });
+                            </text>
+        }
+    </script>
+}

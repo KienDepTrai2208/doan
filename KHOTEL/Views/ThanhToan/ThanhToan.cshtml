@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "Thanh Toan";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.Models
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model HoaDon
+
+<div class="container mt-5" style="max-width: 700px;">
+
+    <h2 class="text-center mb-4 fw-bold">
+        <i class="bi bi-cash-stack text-success"></i> Thanh Toán Tiền Đặt Phòng
+    </h2>
+
+    <!-- Thông tin hóa đơn -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-primary text-white fw-bold">
+            Thông Tin Hóa Đơn
+        </div>
+        <div class="card-body">
+            <p class="mb-2"><strong>Mã hóa đơn:</strong> @Model.HoaDonId</p>
+            <p class="mb-2">
+                <strong>Số tiền thanh toán:</strong>
+                <span class="text-danger fw-bold">
+                    @String.Format("{0:N0} VND", Model.TongTienHoaDon)
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Form thanh toán -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white fw-bold">
+            Chọn Hình Thức Thanh Toán
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" class="p-3">
+                <input type="hidden" name="hoaDonId" value="@Model.HoaDonId" />
+
+                <label class="fw-bold mb-2">Hình thức thanh toán</label>
+                <select name="phuongThuc" class="form-select form-select-lg mb-3 shadow-sm">
+                    @* <option value="TienMat">💵 Tiền mặt khi nhận phòng</option> *@
+                    <option value="TheNganHang">💳 Thẻ ngân hàng (ATM / Visa)</option>
+                    <option value="ViDienTu">📱 Ví điện tử (MoMo, ZaloPay,…)</option>
+                </select>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="HuyDatPhong"
+                       asp-controller="ThanhToan"
+                       asp-route-datPhongId="@ViewBag.DatPhongId"
+                       class="btn btn-danger px-4 py-2">
+                        <i class="bi bi-x-circle"></i> Hủy đặt phòng
+                    </a>
+
+                    <button type="submit" class="btn btn-success px-4 py-2">
+                        <i class="bi bi-check-circle"></i> Xác nhận thanh toán
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const giaPhong = parseFloat(document.getElementById("GiaPhong").value);
+
+        document.querySelectorAll("#NgayNhan, #NgayTra").forEach(input => {
+            input.addEventListener("change", tinhTongTien);
+        });
+
+        function tinhTongTien() {
+            const nhan = new Date(document.getElementById("NgayNhan").value);
+            const tra = new Date(document.getElementById("NgayTra").value);
+
+            if (nhan && tra && tra > nhan) {
+                const diffDays = (tra - nhan) / (1000 * 3600 * 24);
+                const tong = diffDays * giaPhong;
+                document.getElementById("TongTienHienThi").innerText = tong.toLocaleString("vi-VN") + " VND";
+                document.getElementById("TongTien").value = tong.toFixed(0);
+            } else {
+                document.getElementById("TongTienHienThi").innerText = "0 VND";
+                document.getElementById("TongTien").value = 0;
+            }
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'error',
+                                                title: 'Lỗi!',
+                                                text: '@Html.Raw(TempData["ErrorMessage"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'success',
+                                                title: 'Thành công!',
+                                                text: '@Html.Raw(TempData["SuccessMessage"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'info',
+                                                title: 'Thông báo!',
+                                                text: '@Html.Raw(TempData["ThongBao"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+    </script>
+}

@@ -1,0 +1,171 @@
+﻿@{
+    ViewData["Title"] = "Dich Vu";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using KHOTEL
+@using KHOTEL.Models
+@model IEnumerable<DichVu>
+
+
+<section id="amenities" class="amenities section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="amenity-card">
+                    <div class="amenity-image">
+                        <img src="@item.UrlAnhDichVu" alt="Rooftop Pool" class="img-fluid">
+                    </div>
+                    <div class="amenity-content">
+                        <h3>@item.TenDichVu</h3>
+                            <p>@item.MoTaDichVu</p>
+                        <ul class="amenity-features">
+                                <li><i class="bi bi-wine"></i>Giá Dịch Vụ: @String.Format("{0:N0} VND", item.GiaDichVu)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div><!-- End Amenity Card -->
+            }
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12" data-aos="fade-up" data-aos-delay="600">
+                <div class="amenities-grid">
+                    <h3 class="text-center mb-4">Dịch Vụ Chung Của Khách Sạn</h3>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-wifi"></i>
+                                </div>
+                                <h4>Wi-Fi Miễn Phí</h4>
+                                <p>Internet tốc độ cao phủ khắp khuôn viên</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-car-front"></i>
+                                </div>
+                                <h4>Dịch Vụ Đỗ Xe</h4>
+                                <p>Dịch vụ đỗ xe miễn phí cho tất cả khách</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-airplane"></i>
+                                </div>
+                                <h4>Xe Đưa Đón Sân Bay</h4>
+                                <p>Xe đưa đón theo lịch trình tới các sân bay lớn</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-headset"></i>
+                                </div>
+                                <h4>Lễ Tân Hỗ Trợ</h4>
+                                <p>Hỗ trợ 24/7 cho đặt chỗ và tour du lịch</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-bell"></i>
+                                </div>
+                                <h4>Dịch Vụ Phòng</h4>
+                                <p>Ẩm thực cao cấp phục vụ tận phòng</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+                                <h4>Két An Toàn</h4>
+                                <p>Lưu trữ an toàn cho đồ quý giá của bạn</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-translate"></i>
+                                </div>
+                                <h4>Nhân Viên Đa Ngôn Ngữ</h4>
+                                <p>Phục vụ bằng tiếng Anh, Tây Ban Nha, Pháp và hơn thế nữa</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="service-item">
+                                <div class="service-icon">
+                                    <i class="bi bi-heart-pulse"></i>
+                                </div>
+                                <h4>Thân Thiện Với Thú Cưng</h4>
+                                <p>Tiện nghi chào đón dành cho thú cưng của bạn</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'error',
+                                                title: 'Lỗi!',
+                                                text: '@Html.Raw(TempData["ErrorMessage"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'success',
+                                                title: 'Thành công!',
+                                                text: '@Html.Raw(TempData["SuccessMessage"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                        <text>
+                                            Swal.fire({
+                                                icon: 'info',
+                                                title: 'Thông báo!',
+                                                text: '@Html.Raw(TempData["ThongBao"])',
+                                                confirmButtonText: 'OK'
+                                            });
+                                        </text>
+        }
+    </script>
+}

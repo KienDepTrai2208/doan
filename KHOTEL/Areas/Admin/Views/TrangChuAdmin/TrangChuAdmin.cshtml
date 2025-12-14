@@ -1,0 +1,222 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ Admin";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model AdminDashboardViewModel
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">📊 Thống kê khách sạn</h2>
+
+    <!-- Thống kê nhanh -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success text-center h-100">
+                <div class="card-body">
+                    <h6>Doanh thu hôm nay</h6>
+                    <h3>@Model.DoanhThuHomNay.ToString("N0") VND</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-danger text-center h-100">
+                <div class="card-body">
+                    <h6>Tiền hoàn hôm nay</h6>
+                    <h3>@Model.TienHoanHomNay.ToString("N0") VND</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary text-center h-100">
+                <div class="card-body">
+                    <h6>Lượt đặt hôm nay</h6>
+                    <h3>@Model.LuotDatHomNay</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning text-center h-100">
+                <div class="card-body">
+                    <h6>Lượt hủy hôm nay</h6>
+                    <h3>@Model.LuotHuyHomNay</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thống kê phòng -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-info h-100 text-center">
+                <div class="card-body">
+                    <h6>Tổng phòng</h6>
+                    <h3>@Model.TongPhong</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-success h-100 text-center">
+                <div class="card-body">
+                    <h6>Phòng trống</h6>
+                    <h3>@Model.PhongTrong</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-danger h-100 text-center">
+                <div class="card-body">
+                    <h6>Phòng đã đặt</h6>
+                    <h3>@Model.PhongDaDat</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-warning h-100 text-center">
+                <div class="card-body">
+                    <h6>Phòng bảo trì</h6>
+                    <h3>@Model.PhongBaoTri</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ Doanh thu/Tiền hoàn -->
+    <div class="row mb-4">
+        <div class="col-12 mb-2">
+            <label>Chọn thời gian hiển thị:</label>
+            <select id="selectDoanhThu" class="form-select w-auto d-inline-block">
+                <option value="ngay">Ngày</option>
+                <option value="thang">Tháng</option>
+                <option value="nam">Năm</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <canvas id="chartDoanhThu"></canvas>
+        </div>
+    </div>
+
+    <!-- Biểu đồ Lượt đặt/Lượt hủy -->
+    <div class="row mb-4">
+        <div class="col-12 mb-2">
+            <label>Chọn thời gian hiển thị lượt đặt/hủy:</label>
+            <select id="selectDatPhong" class="form-select w-auto d-inline-block">
+                <option value="ngay">Ngày</option>
+                <option value="thang">Tháng</option>
+                <option value="nam">Năm</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <canvas id="chartDatPhong"></canvas>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    @* Nhãn ngày cho 30 ngày gần nhất *@
+    @{
+        var last30Days = Enumerable.Range(0, 30).Select(i => DateTime.Today.AddDays(-29 + i).ToString("dd/MM")).ToArray();
+        var last12Months = Enumerable.Range(0, 12).Select(i => DateTime.Today.AddMonths(-11 + i).ToString("MM/yyyy")).ToArray();
+        var last5Years = Enumerable.Range(0, 5).Select(i => (DateTime.Today.Year - 4 + i).ToString()).ToArray();
+    }
+
+    <script>
+        const doanhThuData = {
+            ngay: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DoanhThuTheoNgay_Chart)),
+            thang: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DoanhThuTheoThang_Chart)),
+            nam: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DoanhThuTheoNam_Chart))
+        };
+        const tienHoanData = {
+            ngay: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TienHoanTheoNgay_Chart)),
+            thang: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TienHoanTheoThang_Chart)),
+            nam: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TienHoanTheoNam_Chart))
+        };
+        const doanhThuLabels = {
+            ngay: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(last30Days)),
+            thang: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(last12Months)),
+            nam: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(last5Years))
+        };
+
+        const datPhongData = {
+            ngay: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DatPhongTheoNgay_Chart)),
+            thang: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DatPhongTheoThang_Chart)),
+            nam: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DatPhongTheoNam_Chart))
+        };
+        const luotHuyData = {
+            ngay: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.LuotHuyTheoNgay_Chart)),
+            thang: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.LuotHuyTheoThang_Chart)),
+            nam: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.LuotHuyTheoNam_Chart))
+        };
+
+        const datPhongLabels = doanhThuLabels;
+
+        // Chart Doanh thu
+        const ctxDoanhThu = document.getElementById('chartDoanhThu').getContext('2d');
+        let chartDoanhThu = new Chart(ctxDoanhThu, {
+            type: 'line',
+            data: {
+                labels: doanhThuLabels.ngay,
+                datasets: [
+                    { label: "Doanh thu", data: doanhThuData.ngay, borderColor: 'rgba(54, 162, 235, 0.8)', backgroundColor: 'rgba(54, 162, 235, 0.2)', fill: true },
+                    { label: "Tiền hoàn", data: tienHoanData.ngay, borderColor: 'rgba(255, 99, 132, 0.8)', backgroundColor: 'rgba(255, 99, 132, 0.2)', fill: true }
+                ]
+            }
+        });
+
+        // Chart Lượt đặt/hủy
+        const ctxDatPhong = document.getElementById('chartDatPhong').getContext('2d');
+        let chartDatPhong = new Chart(ctxDatPhong, {
+            type: 'line',
+            data: {
+                labels: datPhongLabels.ngay,
+                datasets: [
+                    { label: "Lượt đặt", data: datPhongData.ngay, borderColor: 'rgba(75, 192, 192, 0.8)', backgroundColor: 'rgba(75, 192, 192, 0.2)', fill: true },
+                    { label: "Lượt hủy", data: luotHuyData.ngay, borderColor: 'rgba(255, 159, 64, 0.8)', backgroundColor: 'rgba(255, 159, 64, 0.2)', fill: true },
+                    { label: "Lượt đặt thực tế", data: datPhongData.ngay.map((v,i) => v - luotHuyData.ngay[i]), borderColor: 'rgba(153, 102, 255, 0.8)', backgroundColor: 'rgba(153, 102, 255, 0.2)', fill: true }
+                ]
+            }
+        });
+
+        document.getElementById('selectDoanhThu').addEventListener('change', function () {
+            const type = this.value;
+            chartDoanhThu.data.labels = doanhThuLabels[type];
+            chartDoanhThu.data.datasets[0].data = doanhThuData[type];
+            chartDoanhThu.data.datasets[1].data = tienHoanData[type];
+            chartDoanhThu.update();
+        });
+        document.getElementById('selectDatPhong').addEventListener('change', function () {
+            const type = this.value;
+            chartDatPhong.data.labels = datPhongLabels[type];
+            chartDatPhong.data.datasets[0].data = datPhongData[type];
+            chartDatPhong.data.datasets[1].data = luotHuyData[type];
+            chartDatPhong.data.datasets[2].data = datPhongData[type].map((v,i) => v - luotHuyData[type][i]);
+            chartDatPhong.update();
+        });
+
+        @* SweetAlert thông báo *@
+        @if (TempData["ErrorMessage"] != null)
+        {
+                <text>
+                Swal.fire({ icon: 'error', title: 'Lỗi!', text: '@TempData["ErrorMessage"]', confirmButtonText: 'OK' });
+                </text>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+                <text>
+                Swal.fire({ icon: 'success', title: 'Thành công!', text: '@TempData["SuccessMessage"]', confirmButtonText: 'OK' });
+                </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                <text>
+                Swal.fire({ icon: 'info', title: 'Thông báo!', text: '@TempData["ThongBao"]', confirmButtonText: 'OK' });
+                </text>
+        }
+    </script>
+}

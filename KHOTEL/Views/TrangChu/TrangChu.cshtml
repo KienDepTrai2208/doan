@@ -1,0 +1,453 @@
+﻿@{
+    ViewData["Title"] = "Trang Chu";
+    Layout = "~/Views/Shared/_LayoutOgani.cshtml";
+}
+
+
+
+<!-- Hotel Hero Section -->
+<section id="hotel-hero" class="hotel-hero section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 align-items-center">
+
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                <div class="hero-content">
+                    <h1>Trải Nghiệm Kỳ Nghỉ Thoải Mái Và Tinh Tế</h1>
+                    <p class="lead">Khách Sạn Của Chúng Tôi Mang Đến Cho Bạn Không Gian Nghỉ Dưỡng Tiện Nghi, Từ Những Phòng Ốc Ấm Cúng Đến Dịch Vụ Chu Đáo, Để Mỗi Khoảnh Khắc Đều Trở Nên Đáng Nhớ</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="bi bi-wifi"></i>
+                            <span>WiFi Miễn Phí</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-car-front"></i>
+                            <span>Có Người Phụ Vụ Đỗ Xe</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-cup-hot"></i>
+                            <span>Dịch Vụ Phòng 24/7</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a asp-controller="Phong" asp-action="DanhSachPhong" class="btn btn-primary">Đặt Phòng Ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="hero-images">
+                    <div class="main-image">
+                        <img src="~/LayoutOgani/assets/img/hotel/showcase-3.webp" alt="Luxury Hotel" class="img-fluid">
+                    </div>
+                    <div class="floating-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="card-content">
+                            <div class="rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <h6>Trải Nghiệm Đặc Biệt</h6>
+                            <p>"Khách sạn tuyệt đẹp! Dịch vụ hoàn hảo và quang cảnh ngoạn mục."</p>
+                            <div class="guest-info">
+                                <img src="~/LayoutOgani/assets/img/person/person-f-3.webp" alt="Guest" class="guest-avatar">
+                                <span>Nguyễn Trung Kiên</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-stats" data-aos="fade-up">
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="1">50</span>
+                        <span class="stat-label">PHÒNG SANG TRỌNG</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1">5</span>
+                        <span class="stat-label">SAO</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1">24</span>
+                        <span class="stat-label">GIỜ HOẠT ĐỘNG DỊCH VỤ</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="98" data-purecounter-duration="1">98</span>
+                        <span class="stat-label">ĐÁNH GIÁ HÀI LÒNG TỪ KHÁCH HÀNG</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Hotel Hero Section -->
+<!-- About Home Section -->
+<section id="about-home" class="about-home section light-background">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 align-items-center">
+
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                <div class="about-content">
+                    <h2>CHÀO MỪNG ĐẾN VỚI KHÁCH SẠN KHOTEL</h2>
+                    <p class="lead">Nơi sự sang trọng hòa quyện cùng sự yên bình giữa lòng thiên đường thiên nhiên.</p>
+                    <p>Tọa lạc giữa khung cảnh hùng vĩ của núi non xanh mát và vẻ đẹp nên thơ của biển cả trong xanh, khách sạn của chúng tôi mang đến cho bạn một trải nghiệm nghỉ dưỡng khác biệt. Từ phòng nghỉ, du khách có thể chiêm ngưỡng bình minh rực rỡ trên biển hay hoàng hôn buông xuống sau dãy núi hùng vĩ. Không khí trong lành, không gian yên tĩnh cùng dịch vụ chu đáo, tiện nghi hiện đại sẽ biến kỳ nghỉ của bạn thành những khoảnh khắc khó quên.</p>
+                    <p>Đây chính là điểm đến lý tưởng cho những ai tìm kiếm sự thư giãn, sang trọng và hòa mình trọn vẹn vào thiên nhiên Việt Nam.</p>
+
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">PHÒNG SANG TRỌNG</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">ĐÁNH GIÁ HÀI LÒNG TỪ KHÁCH HÀNG</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">20</div>
+                            <div class="stat-label">NĂM MỞ CỬA</div>
+                        </div>
+                    </div><!-- End Stats Row -->
+
+                    <div class="about-actions">
+                        <a class="btn-primary" asp-controller="ThongTin" asp-action="ThongTin" />THÔNG TIN KHÁCH SẠN</a>
+                    </div>
+                </div>
+            </div>
+            <!-- End About Content -->
+
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="about-images">
+                    <div class="main-image">
+                        <img src="~/LayoutOgani/assets/img/hotel/showcase-8.webp" alt="Grandview Resort Main View" class="img-fluid">
+                    </div>
+                    <div class="secondary-image">
+                        <img src="~/LayoutOgani/assets/img/hotel/room-12.webp" alt="Luxury Suite Interior" class="img-fluid">
+                    </div>
+                    <div class="experience-badge">
+                        <div class="badge-content">
+                            <span class="badge-number">20</span>
+                            <span class="badge-text">NĂM<br>MỞ CỬA</span>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- End About Images -->
+
+        </div>
+
+    </div>
+
+</section><!-- /About Home Section -->
+<!-- Rooms Showcase Section -->
+@* <section id="rooms-showcase" class="rooms-showcase section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <span class="description-title">PHÒNG</span>
+        <h2>PHÒNG</h2>
+        <p>Trải nghiệm kỳ nghỉ sang trọng, hòa mình vào thiên nhiên giữa núi và biển, nơi mọi khoảnh khắc đều đáng nhớ.</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+            <div class="col-xl-8" data-aos="zoom-in" data-aos-delay="200">
+                <div class="hero-room-showcase">
+                    <div class="showcase-image-container">
+                        <img src="~/LayoutOgani/assets/img/hotel/room-14.webp" alt="Grand Presidential Suite" class="img-fluid">
+                        <div class="room-details-overlay">
+                            <div class="room-specs">
+                                <span class="spec-item">
+                                    <i class="bi bi-people"></i>
+                                    <span>4 NGƯỜI</span>
+                                </span>
+                                <span class="spec-item">
+                                    <i class="bi bi-house"></i>
+                                    <span>80m²</span>
+                                </span>
+                                <span class="spec-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>TẦNG CAO NHẤT</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showcase-content">
+                        <div class="room-title-section">
+                            <h2>PHÒNG CAO CẤP</h2>
+                            <div class="room-rating">
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <span class="rating-text">5.0 ĐÁNH GIÁ TÍCH CỰC</span>
+                            </div>
+                        </div>
+                        <p class="room-description">Khách sạn của chúng tôi mang đến không gian nghỉ dưỡng đẳng cấp, nơi núi non hùng vĩ và biển cả bao la hòa quyện. Với kiến trúc tinh tế, dịch vụ tận tâm và tiện nghi hiện đại, mỗi khoảnh khắc lưu trú tại đây đều trở thành một trải nghiệm đáng nhớ, đưa bạn đến gần hơn với sự thư giãn và phong cách sống thượng lưu.</p>
+                        <div class="amenities-grid">
+                            <div class="amenity-item">
+                                <i class="bi bi-wifi"></i>
+                                <span>WiFi Miễn Phí</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="bi bi-tv"></i>
+                                <span>TV</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="bi bi-cup-hot"></i>
+                                <span>Khu Vực Coffee Bar</span>
+                            </div>
+                            <div class="amenity-item">
+                                <i class="bi bi-snow"></i>
+                                <span>Điều Hòa</span>
+                            </div>
+                        </div>
+                        <div class="booking-section">
+                            <div class="price-display">
+                                <span class="amount">3.999.999</span>
+                                <span class="currency">VND</span>
+                                <span class="period">1 Đêm</span>
+                            </div>
+                            <a href="#" class="primary-booking-btn">Đặt Phòng</a>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- End Hero Room -->
+
+            <div class="col-xl-4">
+                <div class="room-list-container">
+                    <div class="standard-room-card" data-aos="slide-left" data-aos-delay="250">
+                        <div class="card-image">
+                            <img src="~/LayoutOgani/assets/img/hotel/room-6.webp" alt="Executive Room" class="img-fluid">
+                            <div class="view-link">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Phòng Doanh Nhân Cao Cấp</h4>
+                            <p>Được thiết kế dành riêng cho những khách hàng tìm kiếm sự thoải mái và tiện nghi trong công việc lẫn nghỉ ngơi.</p>
+                            <div class="features-list">
+                                <span><i class="bi bi-briefcase"></i>Không Gian Làm Việc</span>
+                                <span><i class="bi bi-building"></i>Views Thành Phố</span>
+                            </div>
+                            <div class="booking-row">
+                                <div class="price">1.899.000 VND<small>/1 Đêm</small></div>
+                                <a href="room-details.html" class="book-link">Đặt</a>
+                            </div>
+                        </div>
+                    </div><!-- End Standard Room -->
+
+                    <div class="standard-room-card" data-aos="slide-left" data-aos-delay="300">
+                        <div class="card-image">
+                            <img src="~/LayoutOgani/assets/img/hotel/room-19.webp" alt="Garden View" class="img-fluid">
+                            <div class="view-link">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Phòng Deluxe Hướng Vườn</h4>
+                            <p>Phòng Deluxe Hướng Vườn với thiết kế tinh tế, tiện nghi hiện đại và tầm nhìn xanh mát ra khu vườn.</p>
+                            <div class="features-list">
+                                <span><i class="bi bi-tree"></i>Hướng Vườn</span>
+                                <span><i class="bi bi-door-open"></i>Ban Công Riêng</span>
+                            </div>
+                            <div class="booking-row">
+                                <div class="price">1.349.000 VND<small>/1 Đêm</small></div>
+                                <a href="room-details.html" class="book-link">Đặt</a>
+                            </div>
+                        </div>
+                    </div><!-- End Standard Room -->
+
+                    <div class="standard-room-card" data-aos="slide-left" data-aos-delay="350">
+                        <div class="card-image">
+                            <img src="~/LayoutOgani/assets/img/hotel/room-12.webp" alt="Family Suite" class="img-fluid">
+                            <div class="view-link">
+                                <i class="bi bi-arrow-up-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Phòng Gia Đình Tiện Nghi</h4>
+                            <p>Phòng rộng rãi, đầy đủ tiện nghi, là lựa chọn lý tưởng cho kỳ nghỉ thoải mái cùng gia đình.</p>
+                            <div class="features-list">
+                                <span><i class="bi bi-people"></i>Không Gian Gia Đình</span>
+                                <span><i class="bi bi-controller"></i>Khu Vui Chơi Trẻ Em</span>
+                            </div>
+                            <div class="booking-row">
+                                <div class="price">2.499.000 VND<small>/1 Đêm</small></div>
+                                <a href="room-details.html" class="book-link">Đặt</a>
+                            </div>
+                        </div>
+                    </div><!-- End Standard Room -->
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    </section>> *@
+
+    <!-- Gallery Showcase Section -->
+    <section id="gallery-showcase" class="gallery-showcase section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="gallery-carousel swiper init-swiper" data-aos="fade-up" data-aos-delay="200">
+                <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "speed": 600,
+                      "autoplay": {
+                        "delay": 3000
+                      },
+                      "slidesPerView": 1,
+                      "spaceBetween": 20,
+                      "centeredSlides": true,
+                      "breakpoints": {
+                        "576": {
+                          "slidesPerView": 2,
+                          "centeredSlides": false
+                        },
+                        "768": {
+                          "slidesPerView": 3,
+                          "centeredSlides": false
+                        },
+                        "992": {
+                          "slidesPerView": 4,
+                          "centeredSlides": false
+                        },
+                        "1200": {
+                          "slidesPerView": 5,
+                          "centeredSlides": false
+                        }
+                      }
+                    }
+                </script>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-1.webp" alt="Luxurious Suite" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-1.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-5.webp" alt="Modern Lobby" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-5.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-12.webp" alt="Elegant Dining Area" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-12.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-8.webp" alt="Grand Ballroom Setup" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-8.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-15.webp" alt="Relaxing Poolside" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-15.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-3.webp" alt="Cozy Guest Room" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-3.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-18.webp" alt="Spa and Wellness Center" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-18.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/LayoutOgani/assets/img/hotel/gallery-7.webp" alt="Conference Facilities" class="img-fluid" loading="lazy">
+                            <a href="~/LayoutOgani/assets/img/hotel/gallery-7.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section><!-- /Gallery Showcase Section -->
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                    <text>
+                                        Swal.fire({
+                                            icon: 'error',
+                                            title: 'Lỗi!',
+                                            text: '@Html.Raw(TempData["ErrorMessage"])',
+                                            confirmButtonText: 'OK'
+                                        });
+                                    </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                    <text>
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Thành công!',
+                                            text: '@Html.Raw(TempData["SuccessMessage"])',
+                                            confirmButtonText: 'OK'
+                                        });
+                                    </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                    <text>
+                                        Swal.fire({
+                                            icon: 'info',
+                                            title: 'Thông báo!',
+                                            text: '@Html.Raw(TempData["ThongBao"])',
+                                            confirmButtonText: 'OK'
+                                        });
+                                    </text>
+        }
+    </script>
+}
+

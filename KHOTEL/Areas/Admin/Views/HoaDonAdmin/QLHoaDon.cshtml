@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "Quan Ly Thanh Toan";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<DatPhongViewModel>
+
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Danh Sách Thanh Toán & Hóa Đơn</h2>
+
+        <form asp-action="QLHoaDon" method="get" class="d-flex align-items-center gap-2">
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm" placeholder="Tìm theo tên, số phòng,..." style="width: 250px;" />
+
+            <select name="trangThai" class="form-select form-select-sm w-auto">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Huy" selected="@(ViewBag.TrangThai == "ChuaThanhToan" ? "selected" : null)">Chưa Thanh Toán</option>
+                <option value="ChoXacNhan" selected="@(ViewBag.TrangThai == "DaThanhToan" ? "selected" : null)">Đã Thanh Toán</option>
+            </select>
+
+            <button type="submit" class="btn btn-sm btn-primary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            <a asp-action="QLHoaDon" class="btn btn-sm btn-secondary">
+                <i class="bi bi-arrow-repeat"></i> Reset
+            </a>
+        </form>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            @if (ViewBag.ThongBao != null)
+            {
+                <div class="alert alert-warning text-center mt-3">
+                    @ViewBag.ThongBao
+                </div>
+            }
+            else
+            {
+                <table class="table table-hover table-bordered text-center align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Mã Hóa Đơn</th>
+                            <th>Ngày Lập Hóa Đơn</th>
+                            <th>Khách Hàng</th>
+                            <th>Thông Tin Phòng</th>
+                            @* <th>Thanh Toán</th> *@
+                            <th>Tổng Tiền</th>
+                            <th>Trạng Thái Thanh Toán</th>
+                            <th>Chức Năng</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+                        @foreach (var t in Model)
+                        {
+                            <tr>
+                                <th>@t.HoaDonId</th>
+                                <th>
+                                    
+                                    @if (t.TrangThaiHoaDon == "ChuaThanhToan")
+                                    {
+                                        <span style="color: red;">Chưa Thanh Toán</span>
+                                    }
+                                    @if (t.TrangThaiHoaDon == "DaThanhToan")
+                                    {
+                                        <span style="color: black;">
+                                            @(t.NgayLap.HasValue
+                                                                            ? t.NgayLap.Value.ToString("dd/MM/yyyy")
+                                                                            : "Chưa thanh toán")
+                                        </span>
+                                    }
+                                </th>
+
+                                <th style="line-height: 1.8; padding: 8px 12px;">
+                                    <div style="margin-bottom: 4px;">Tên: <span class="fw-semibold">@t.HoTen</span></div>
+                                    <div>SDT: <span class="fw-semibold">@t.SoDienThoai</span></div>
+                                </th>
+
+                                <th style="line-height: 1.8; padding: 8px 12px;">
+                                    <div style="margin-bottom: 4px;">Số Phòng: <span class="fw-semibold">@t.SoPhong</span></div>
+                                    <div>Loại Phòng: <span class="fw-semibold">@t.TenLoaiPhong</span></div>
+                                    <div>Giá Phòng: <span class="fw-semibold">@string.Format("{0:N0} VND", t.GiaPhong)</span></div>
+                                </th>
+
+                                <th>@string.Format("{0:N0} VND", t.TongTienHoaDon)</th>
+
+                                <th>
+                                    @if (t.TrangThaiHoaDon == "ChuaThanhToan")
+                                    {
+                                        <span style="color: red;">Chưa Thanh Toán</span>
+                                    }
+                                    @if (t.TrangThaiHoaDon == "DaThanhToan")
+                                    {
+                                        <span style="color: green;">Đã Thanh Toán</span>
+                                    }
+                                </th>
+
+                                <td>
+                                    <div class="d-flex flex-column align-items-center gap-2">
+
+
+                                        <a asp-area="Admin"
+                                           asp-controller="HoaDonAdmin"
+                                           asp-action="ChiTietHoaDonAdmin"
+                                           asp-route-id="@t.HoaDonId"
+                                           asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString"
+                                           class="btn btn-sm btn-warning text-white">
+                                            <i class="bi bi-eye"></i> Xem Chi tiết
+                                        </a>
+
+                                        <a asp-area="Admin"
+                                           asp-controller="HoaDonAdmin"
+                                           asp-action="ExportPdf"
+                                           asp-route-id="@t.HoaDonId"
+                                           class="btn btn-sm btn-success text-white w-100">
+                                            <i class="bi bi-file-earmark-pdf"></i> Xuất Hóa Đơn
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <nav aria-label="Pagination">
+            <ul class="pagination pagination-sm">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="QLHoaDon"
+                           asp-route-page="@i"
+                           asp-route-trangThai="@ViewBag.TrangThai">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.js"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                <text>
+                                    Swal.fire({
+                                    icon: 'error',
+                                    title: 'Lỗi!',
+                                    text: '@Html.Raw(TempData["ErrorMessage"])',
+                                    confirmButtonText: 'OK'
+                                    });
+                                </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                <text>
+                                    Swal.fire({
+                                    icon: 'success',
+                                    title: 'Thành công!',
+                                    text: '@Html.Raw(TempData["SuccessMessage"])',
+                                    confirmButtonText: 'OK'
+                                    });
+                                </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                            <text>
+                                Swal.fire({
+                                icon: 'info',
+                                title: 'Thông báo!',
+                                text: '@Html.Raw(TempData["ThongBao"])',
+                                confirmButtonText: 'OK'
+                                });
+                                </text>
+        }
+    </script>
+}
+
+
+
+

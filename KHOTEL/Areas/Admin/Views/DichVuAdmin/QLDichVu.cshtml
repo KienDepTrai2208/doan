@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Quan Ly Dich Vu";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@using KHOTEL
+@using KHOTEL.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<DichVu>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Danh Sách Dịch Vụ Khách Sạn</h2>
+        <a asp-area="Admin" asp-controller="DichVuAdmin" asp-action="ThemDichVu" class="btn btn-success">
+            <i class="bi bi-person-plus"></i> Thêm Dịch Vụ Mới
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered text-center align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID Dịch Vụ</th>
+                        <th>Tên Dịch Vụ</th>
+                        <th>Giá Dịch Vụ</th>
+                        <th>Mô Tả Dịch Vụ</th>
+                        <th>Ảnh</th>
+                        <th>Chức Năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr>
+                            <th>@t.DichVuId</th>
+                            <th>@t.TenDichVu</th>
+                            <th>@string.Format("{0:N0} VND", t.GiaDichVu)</th>
+                            <th>@t.MoTaDichVu</th>
+                            <td>
+                                @if (!string.IsNullOrEmpty(t.UrlAnhDichVu))
+                                {
+                                    <img src="@t.UrlAnhDichVu" alt="@t.TenDichVu" style="width:80px; height:60px; object-fit:cover; border-radius:5px;" />
+                                }
+                                else
+                                {
+                                    <span>Chưa có ảnh</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    
+                                    <a asp-area="Admin"
+                                       asp-controller="DichVuAdmin"
+                                       asp-action="SuaDichVu"
+                                       asp-route-id="@t.DichVuId"
+                                       asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString"
+                                       class="btn btn-sm btn-warning text-white">
+                                        <i class="bi bi-eye"></i> Sửa
+                                    </a>
+                                    <a asp-area="Admin"
+                                       asp-controller="DichVuAdmin"
+                                       asp-action="XoaDichVu"
+                                       asp-route-id="@t.DichVuId"
+                                       asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString"
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa dịch vụ này không?')">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <nav aria-label="Pagination">
+            <ul class="pagination pagination-sm">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="QLDichVu" asp-route-page="@i">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.js"></script>
+    <script>
+        @if (TempData["ErrorMessage"] != null)
+        {
+                                <text>
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Lỗi!',
+                                        text: '@Html.Raw(TempData["ErrorMessage"])',
+                                        confirmButtonText: 'OK'
+                                    });
+                                </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                                <text>
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Thành công!',
+                                        text: '@Html.Raw(TempData["SuccessMessage"])',
+                                        confirmButtonText: 'OK'
+                                    });
+                                </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                                <text>
+                                    Swal.fire({
+                                        icon: 'info',
+                                        title: 'Thông báo!',
+                                        text: '@Html.Raw(TempData["ThongBao"])',
+                                        confirmButtonText: 'OK'
+                                    });
+                                </text>
+        }
+    </script>
+}
+
+
+

@@ -1,0 +1,226 @@
+﻿@{
+    ViewData["Title"] = "Danh sách yêu cầu hoàn tiền";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+@using KHOTEL
+@using KHOTEL.ViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<KHOTEL.Models.YeuCauHoanTien>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-danger">
+            Danh sách yêu cầu hoàn tiền
+        </h3>
+
+        <form method="get" class="d-flex gap-2">
+            <select name="trangThai" class="form-select form-select-sm">
+                <option value="">Tất cả trạng thái</option>
+                <option value="ChoDuyet" selected="@(ViewBag.TrangThai == "ChoDuyet")">Chờ duyệt</option>
+                <option value="DaDuyet" selected="@(ViewBag.TrangThai == "DaDuyet")">Đã duyệt</option>
+                <option value="HoanThanh" selected="@(ViewBag.TrangThai == "ChoDuyet")">Hoàn Thành</option>
+                <option value="TuChoi" selected="@(ViewBag.TrangThai == "TuChoi")">Từ chối</option>
+            </select>
+
+            <button class="btn btn-sm btn-primary">
+                Lọc
+            </button>
+        </form>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover text-center align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã YC</th>
+                        <th>Mã ĐP</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày yêu cầu</th>
+                        <th>Đã thanh toán</th>
+                        <th>Được hoàn</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var yc in Model)
+                    {
+                        <tr>
+                            <td>@yc.YeuCauHoanTienId</td>
+                            <td>@yc.DatPhongId</td>
+                            <td>@yc.KhachHang.HoTen</td>
+                            <td>
+                                @(yc.NgayYeuCau.HasValue
+                                                            ? yc.NgayYeuCau.Value.ToString("dd/MM/yyyy")
+                                                            : "")
+                        </td>
+
+                            <td class="text-center fw-semibold">
+                                @string.Format("{0:N0} VND", yc.SoTienDaThanhToan)
+                            </td>
+
+                            <td class="text-center text-success fw-bold">
+                                @string.Format("{0:N0} VND", yc.SoTienDuocHoan)
+                            </td>
+
+                            <td>
+                            @if (yc.TrangThaiYeuCau == "ChoDuyet")
+                                {
+                                    <span class="badge bg-warning">Chờ duyệt</span>
+                                }
+                                else if (yc.TrangThaiYeuCau == "DaDuyet")
+                                {
+                                    <span class="badge bg-success">Đã duyệt</span>
+                                }
+                                else if (yc.TrangThaiYeuCau == "TuChoi")
+                                {
+                                    <span class="badge bg-danger">Từ chối</span>
+                                }
+                                else if (yc.TrangThaiYeuCau == "HoanThanh")
+                                {
+                                    <span class="badge bg-success">Hoàn Thành</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (yc.TrangThaiYeuCau == "ChoDuyet")
+                                {
+                                    <a asp-area="Admin"
+                                       asp-controller="HoanTienAdmin"
+                                       asp-action="XetDuyet"
+                                       asp-route-id="@yc.YeuCauHoanTienId"
+                                       asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                                       class="btn btn-sm btn-danger fw-semibold shadow-sm d-inline-flex align-items-center gap-1">
+                                        <i class="bi bi-cash-coin"></i>
+                                        Xét duyệt
+                                    </a>
+                                }
+                                else if (yc.TrangThaiYeuCau == "DaDuyet")
+                                {
+                                    <div class="d-flex flex-column gap-2">
+                                        <a asp-area="Admin"
+                                           asp-controller="HoanTienAdmin"
+                                           asp-action="ChiTietYeuCau"
+                                           asp-route-id="@yc.YeuCauHoanTienId"
+                                           class="btn btn-sm btn-warning text-white">
+                                            <i class="bi bi-eye"></i>
+                                            Xem chi tiết
+                                        </a>
+
+                                        <a asp-area="Admin"
+                                           asp-controller="HoanTienAdmin"
+                                           asp-action="XacNhanHoanTien"
+                                           asp-route-id="@yc.YeuCauHoanTienId"
+                                           class="btn btn-sm btn-success text-white">
+                                            <i class="bi bi-cash-coin"></i>
+                                            Hoàn tiền
+                                        </a>
+                                    </div>
+                                }
+                                else if (yc.TrangThaiYeuCau == "HoanThanh")
+                                {
+                                    <a asp-area="Admin"
+                                       asp-controller="HoanTienAdmin"
+                                       asp-action="ChiTietYeuCau"
+                                       asp-route-id="@yc.YeuCauHoanTienId"
+                                       class="btn btn-sm btn-warning text-white">
+                                        <i class="bi bi-eye"></i>
+                                        Xem chi tiết
+                                    </a>
+                                }
+                                else if (yc.TrangThaiYeuCau == "TuChoi")
+                                {
+                                    <a asp-area="Admin"
+                                       asp-controller="HoanTienAdmin"
+                                       asp-action="ChiTietYeuCau"
+                                       asp-route-id="@yc.YeuCauHoanTienId"
+                                       class="btn btn-sm btn-warning text-white">
+                                        <i class="bi bi-eye"></i>
+                                        Xem chi tiết
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="d-flex justify-content-center mt-4">
+        <nav aria-label="Pagination">
+            <ul class="pagination pagination-sm">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="QLYeuCauHoanTien"
+                           asp-route-page="@i"
+                           asp-route-trangThai="@ViewBag.TrangThai">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.js"></script>
+    <script>
+
+        function confirmUpdate(selectElement) {
+            let form = selectElement.form;
+
+            if (confirm("Bạn có chắc chắn muốn cập nhật trạng thái không?")) {
+                form.submit();
+            } else {
+
+                form.reset();
+            }
+
+            return false;
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                            icon: 'error',
+                            title: 'Lỗi!',
+                            text: '@Html.Raw(TempData["ErrorMessage"])',
+                            confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                            icon: 'success',
+                            title: 'Thành công!',
+                            text: '@Html.Raw(TempData["SuccessMessage"])',
+                            confirmButtonText: 'OK'
+                            });
+                        </text>
+        }
+        @if (TempData["ThongBao"] != null)
+        {
+                    <text>
+                        Swal.fire({
+                        icon: 'info',
+                        title: 'Thông báo!',
+                        text: '@Html.Raw(TempData["ThongBao"])',
+                        confirmButtonText: 'OK'
+                        });
+                        </text>
+        }
+    </script>
+}
+
